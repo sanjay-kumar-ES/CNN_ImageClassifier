@@ -5,10 +5,10 @@ from torchvision import transforms
 from PIL import Image
 
 # =====================================================
-# 🚀 CNN Image Classifier - Prediction Script
+#  CNN Image Classifier - Prediction Script
 # =====================================================
 
-# 🔹 Define same model architecture used during training
+#  Define same model architecture used during training
 class SimpleCNN(nn.Module):
     def __init__(self):
         super(SimpleCNN, self).__init__()
@@ -26,21 +26,21 @@ class SimpleCNN(nn.Module):
         x = self.fc2(x)
         return x
 
-# 🔹 CIFAR-10 class names
+#  CIFAR-10 class names
 classes = ('plane', 'car', 'bird', 'cat', 'deer',
            'dog', 'frog', 'horse', 'ship', 'truck')
 
-# 🔹 Set device
+#  Set device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-print(f"🔹 Using device: {device}")
+print(f" Using device: {device}")
 
-# 🔹 Initialize model and load trained weights
+#  Initialize model and load trained weights
 model = SimpleCNN().to(device)
 model.load_state_dict(torch.load("cnn_model.pth", map_location=device))
 model.eval()
-print("✅ Model loaded successfully!")
+print(" Model loaded successfully!")
 
-# 🔹 Image transformations (same as training)
+#  Image transformations (same as training)
 transform = transforms.Compose([
     transforms.Resize((32, 32)),
     transforms.ToTensor(),
@@ -48,7 +48,7 @@ transform = transforms.Compose([
 ])
 
 # =====================================================
-# 🔹 Function to predict image class
+#  Function to predict image class
 # =====================================================
 def predict_image(image_path):
     image = Image.open(image_path).convert('RGB')
@@ -58,12 +58,12 @@ def predict_image(image_path):
         outputs = model(img_tensor)
         _, predicted = torch.max(outputs.data, 1)
 
-    print(f"🖼️ Image: {image_path}")
-    print(f"🔍 Predicted Class: {classes[predicted.item()]}")
+    print(f" Image: {image_path}")
+    print(f" Predicted Class: {classes[predicted.item()]}")
     return classes[predicted.item()]
 
 # =====================================================
-# 🔹 Example usage
+#  Example usage
 # =====================================================
 if __name__ == "__main__":
     # Replace this path with your own test image

@@ -7,28 +7,28 @@ import torchvision.transforms as transforms
 from tqdm import tqdm
 
 # =====================================================
-# 🚀 CNN Image Classifier (CIFAR-10) - GPU Compatible
+#  CNN Image Classifier (CIFAR-10) - GPU Compatible
 # =====================================================
 def main():
-    # 🔹 Device setup (GPU if available)
+    #  Device setup (GPU if available)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"🔹 Using device: {device}")
+    print(f" Using device: {device}")
 
-    # 🔹 Transformations for training and testing data
+    #  Transformations for training and testing data
     transform = transforms.Compose([
         transforms.ToTensor(),
         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
     ])
 
-    # 🔹 Load CIFAR-10 dataset
-    print("📦 Loading CIFAR-10 dataset...")
+    #  Load CIFAR-10 dataset
+    print(" Loading CIFAR-10 dataset...")
     trainset = torchvision.datasets.CIFAR10(root='./data', train=True, download=True, transform=transform)
     testset = torchvision.datasets.CIFAR10(root='./data', train=False, download=True, transform=transform)
 
     trainloader = torch.utils.data.DataLoader(trainset, batch_size=64, shuffle=True, num_workers=0)
     testloader = torch.utils.data.DataLoader(testset, batch_size=64, shuffle=False, num_workers=0)
 
-    # 🔹 Define CNN model
+    #  Define CNN model
     class SimpleCNN(nn.Module):
         def __init__(self):
             super(SimpleCNN, self).__init__()
@@ -46,12 +46,12 @@ def main():
             x = self.fc2(x)
             return x
 
-    # 🔹 Initialize model, loss, and optimizer
+    #  Initialize model, loss, and optimizer
     model = SimpleCNN().to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-    # 🔹 Training loop
+    #  Training loop
     epochs = 5
     print("🏋️ Training started...")
     for epoch in range(epochs):
@@ -67,9 +67,9 @@ def main():
             running_loss += loss.item()
         print(f"Epoch [{epoch+1}/{epochs}] - Loss: {running_loss/len(trainloader):.4f}")
 
-    print("✅ Training complete!")
+    print(" Training complete!")
 
-    # 🔹 Evaluation
+    #  Evaluation
     model.eval()
     correct, total = 0, 0
     with torch.no_grad():
@@ -81,11 +81,11 @@ def main():
             correct += (predicted == labels).sum().item()
 
     accuracy = 100 * correct / total
-    print(f"📊 Test Accuracy: {accuracy:.2f}%")
+    print(f" Test Accuracy: {accuracy:.2f}%")
 
-    # 🔹 Save trained model
+    #  Save trained model
     torch.save(model.state_dict(), "cnn_model.pth")
-    print("💾 Model saved as cnn_model.pth")
+    print(" Model saved as cnn_model.pth")
 
 # =====================================================
 # Windows-safe multiprocessing guard
